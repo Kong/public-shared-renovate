@@ -157,6 +157,56 @@
       "prBodyNotes": [
         "---\n> [!CAUTION]\n> This PR upgrades `{{{sourceRepo}}}` sub-action to v4+ and pins it to the commit digest. It is prioritized (bypasses schedules/rate limits).\n>\n> **Closing this PR will not stop it; Renovate will automatically reopen or recreate it until it is merged.**\n>\n> ---\n>\n> #### Mandatory upgrade to v4+ with automatic digest pinning for `{{{sourceRepo}}}`\n>\n> Renovate is configured to upgrade any `{{{sourceRepo}}}` sub-action still on versions below 4 to the latest v4+ version. As part of this upgrade, it will automatically pin each reference to the exact commit digest (and keep that digest refreshed over time).\n>\n> #### Background\n>\n> The `{{{sourceRepo}}}` monorepo now publishes per-sub-action tags in the form `<sub-action>@<version>` (for example, `workflow-notification@4.0.1`) instead of plain `vX.Y.Z` tags. Older references like `...@v2` cannot be auto-migrated by tag alone.\n>\n> #### Why tag-only migration is not supported\n>\n> Important: Renovate will not change the tag format for you. Migrating from the older plain `vX.Y.Z` tags to the new per-sub-action tags while keeping tag-only references would require rewriting refs such as `...@v2` to a different tag name like `...@sca@5.1.1`. This contradicts the goal of dependency update automation because it relies on humans to manage tag-name changes and ongoing updates, which our automation is not designed to perform. For this reason, tag-only migration is not supported.\n>\n> Instead, this preset enforces digest pinning. Renovate resolves releases by tag, then writes the reference as the commit SHA for that release with a trailing human-friendly comment (e.g., `...@<sha> # v5.1.1`). Tracking commits rather than tag names keeps updates automated and robust even if tag naming conventions change.\n>\n> #### Security\n>\n> GitHub Actions security guidance recommends pinning third-party actions to a full commit SHA to protect against tag moving and supply-chain attacks.\n>\n> #### References\n>\n> - https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
       ]
+    },
+    {
+      "description": [
+        " Tag name outlier: 'pr-previews/validate' is tagged 'pr-previews-validator@<version>' (current) and",
+        " '@pr-previews/validate@<version>' (legacy) instead of 'validate@<version>'. Overrides the",
+        " tag matcher so versions and digests can be resolved"
+      ],
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["*/public-shared-actions/pr-previews/validate"],
+      "extractVersion": "^@?(?:[0-9A-Za-z.-]*/)*(?:validate|pr-previews-validator)[@_]v?(?<version>[0-9]+(?:\\.[0-9]+){0,2}(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z-]+)?)$"
+    },
+    {
+      "description": [
+        " Tag name outlier: 'pr-previews/cleanup' is tagged 'pr-previews-cleanup@<version>' (current) and",
+        " '@pr-previews/cleanup@<version>' (legacy) instead of 'cleanup@<version>'. Overrides the",
+        " tag matcher so versions and digests can be resolved"
+      ],
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["*/public-shared-actions/pr-previews/cleanup"],
+      "extractVersion": "^@?(?:[0-9A-Za-z.-]*/)*(?:cleanup|pr-previews-cleanup)[@_]v?(?<version>[0-9]+(?:\\.[0-9]+){0,2}(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z-]+)?)$"
+    },
+    {
+      "description": [
+        " Tag name outlier: 'pr-previews/up-to-date' is tagged 'pr-previews-up-to-date@<version>' (current) and",
+        " '@pr-previews/up-to-date@<version>' (legacy) instead of 'up-to-date@<version>'. Overrides the",
+        " tag matcher so versions and digests can be resolved"
+      ],
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["*/public-shared-actions/pr-previews/up-to-date"],
+      "extractVersion": "^@?(?:[0-9A-Za-z.-]*/)*(?:up-to-date|pr-previews-up-to-date)[@_]v?(?<version>[0-9]+(?:\\.[0-9]+){0,2}(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z-]+)?)$"
+    },
+    {
+      "description": [
+        " Tag name outlier: 'pr-previews/audit' is tagged 'pr-audit@<version>' (current) and",
+        " '@pr-previews/audit@<version>' (legacy) instead of 'audit@<version>'. Overrides the",
+        " tag matcher so versions and digests can be resolved"
+      ],
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["*/public-shared-actions/pr-previews/audit"],
+      "extractVersion": "^@?(?:[0-9A-Za-z.-]*/)*(?:audit|pr-audit)[@_]v?(?<version>[0-9]+(?:\\.[0-9]+){0,2}(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z-]+)?)$"
+    },
+    {
+      "description": [
+        " Tag name outlier: 'slack-actions/workflow-notification' is tagged 'slack-workflow-notification@<version>' (current) and",
+        " '@slack-actions/workflow-notification@<version>' (legacy) instead of 'workflow-notification@<version>'. Overrides the",
+        " tag matcher so versions and digests can be resolved"
+      ],
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["*/public-shared-actions/slack-actions/workflow-notification"],
+      "extractVersion": "^@?(?:[0-9A-Za-z.-]*/)*(?:workflow-notification|slack-workflow-notification)[@_]v?(?<version>[0-9]+(?:\\.[0-9]+){0,2}(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z-]+)?)$"
     }
   ]
 }
