@@ -24,7 +24,7 @@
         "js"
       ],
       "matchPackageNames": [
-        "@kong{,-ui,-ui-public}/**"
+        "@kong{,-ui,-ui-public,-uix}/**"
       ],
       "matchUpdateTypes": [
         "minor",
@@ -40,7 +40,7 @@
         "js"
       ],
       "matchPackageNames": [
-        "@kong{,-ui,-ui-public}/**"
+        "@kong{,-ui,-ui-public,-uix}/**"
       ],
       "matchUpdateTypes": [
         "minor",
